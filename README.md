@@ -41,11 +41,12 @@ android/                  可重建的 Android 工程（无需 Gradle）
     BtLink.java           RFCOMM 蓝牙链路
   assets/index.html       单文件网页应用（游戏全部逻辑）
   res/mipmap-*/           图标与通知小图标
-  keystore.jks            签名（口令 boardgames）
 双人对战棋局.html          网页版（与 assets/index.html 相同）
 ```
 
 ## 自己构建
+
+签名密钥（`android/keystore.jks`）未纳入仓库，自行构建时用自己的 keystore 替换，或把 `build.sh` 里的 `apksigner` 步骤换成你的签名配置。
 
 需要 JDK 与 Android SDK build-tools（aapt2 / d8 / zipalign / apksigner）。
 
