@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>双人对战棋局 · 六款棋类小游戏（Android）</title>
+<meta name="description" content="一台手机两人轮流下，或两台手机蓝牙联机对战。含五子棋、快手五子棋、黑白棋、四子棋、井字棋、点格棋，联机时可边下边聊。">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="./logo.png">
+<style>
+:root{
+  --bg:#070a12; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --txt:#e9eef7; --dim:#8b97ad; --cyan:#35e0d9; --wood:#d9a05b; --gold:#f3c76b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:-20% -10% auto -10%;height:80vh;z-index:-1;
+  background:
+    radial-gradient(60% 55% at 20% 10%, rgba(53,224,217,.18), transparent 70%),
+    radial-gradient(50% 50% at 85% 0%, rgba(168,120,255,.16), transparent 70%),
+    radial-gradient(60% 60% at 50% 40%, rgba(217,160,91,.10), transparent 70%);
+  pointer-events:none;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 40px;text-align:center}
+.logo{
+  width:104px;height:104px;border-radius:26px;display:block;margin:0 auto 22px;
+  box-shadow:0 18px 50px -12px rgba(53,224,217,.45), 0 0 0 1px rgba(255,255,255,.08) inset;
+}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.25;margin:0 0 14px;letter-spacing:-.5px;font-weight:800}
+h1 span{background:linear-gradient(92deg,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--dim);font-size:clamp(15px,2.6vw,17px);margin:0 auto 26px;max-width:560px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.badge{
+  font-size:12.5px;color:#cfd8e6;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;letter-spacing:.2px;
+}
+.badge b{color:var(--cyan);font-weight:600}
+.dl{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#2fd7cf,#1aa6b5);
+  color:#04121a;font-weight:800;font-size:18px;
+  padding:17px 34px;border-radius:16px;border:0;cursor:pointer;
+  box-shadow:0 16px 40px -14px rgba(47,215,207,.7);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.dl:hover{transform:translateY(-2px);box-shadow:0 22px 48px -14px rgba(47,215,207,.8);text-decoration:none}
+.dl:active{transform:translateY(0)}
+.dl svg{width:22px;height:22px;flex:none}
+.dlsub{margin:14px 0 0;font-size:13px;color:#6f7c92}
+.dlsub code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:6px;font-size:12.5px;color:#a9b8cc}
+
+/* ---------- sections ---------- */
+section{padding:52px 0}
+.eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(21px,4vw,28px);margin:0 0 10px;letter-spacing:-.3px}
+.sub{color:var(--dim);margin:0 0 28px;max-width:640px}
+
+/* games grid */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.g{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
+  transition:border-color .2s ease, background .2s ease;
+}
+.g:hover{border-color:rgba(53,224,217,.4);background:rgba(53,224,217,.06)}
+.g h3{margin:0 0 6px;font-size:16.5px;display:flex;align-items:center;gap:8px}
+.g h3 i{
+  width:9px;height:9px;border-radius:50%;flex:none;
+  background:var(--wood);box-shadow:0 0 0 3px rgba(217,160,91,.18)
+}
+.g.fast h3 i{background:var(--gold);box-shadow:0 0 0 3px rgba(243,199,107,.18)}
+.g p{margin:0;font-size:13.6px;color:#9aa7bb;line-height:1.6}
+
+/* shots */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:12px;align-items:start}
+@media(max-width:600px){.shots{grid-template-columns:repeat(2,1fr);gap:10px}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:14px auto 0}
+@media(max-width:600px){.shot figcaption{font-size:11.6px;padding:9px 10px 11px}}
+.shot{
+  background:#0d1320;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.8);
+}
+.shot img{width:100%;display:block;aspect-ratio:9/15.5;object-fit:cover;object-position:top;background:#0d1320}
+.shot figcaption{padding:11px 13px 13px;font-size:12.6px;color:#8b97ad;border-top:1px solid var(--line);line-height:1.5}
+figure{margin:0}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{
+  position:relative;padding:16px 18px 16px 58px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;font-size:14.4px;color:#c2cddd
+}
+.steps li::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;left:18px;top:15px;width:26px;height:26px;border-radius:9px;
+  display:grid;place-items:center;font-size:13px;font-weight:800;color:#04121a;
+  background:linear-gradient(135deg,#2fd7cf,#1aa6b5)
+}
+.steps li b{color:#fff}
+.steps li em{color:var(--gold);font-style:normal}
+
+/* notes */
+.notes{display:grid;gap:12px}
+.note{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note b{display:block;margin-bottom:3px;font-size:14.6px}
+.note p{margin:0;font-size:13.6px;color:#9aa7bb}
+.ic{
+  width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:16px
+}
+
+/* changelog */
+.log{list-style:none;padding:0;margin:0}
+.log li{
+  display:flex;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;color:#a9b6c8
+}
+.log li:last-child{border-bottom:0}
+.log .v{
+  flex:none;width:64px;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums;font-size:13.5px;
+  padding-top:1px
+}
+.log li.now .v{color:var(--gold)}
+.log li.now{color:#e9eef7}
+
+/* footer */
+footer{
+  padding:44px 0 60px;color:#5f6b80;font-size:13px;text-align:center;
+  border-top:1px solid rgba(255,255,255,.06);margin-top:24px
+}
+footer a{color:#7f8ea6}
+.tip{
+  margin:26px auto 0;max-width:620px;font-size:13px;color:#6f7c92;
+  background:rgba(243,199,107,.07);border:1px solid rgba(243,199,107,.18);
+  border-radius:12px;padding:13px 16px;text-align:left
+}
+.tip b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <img class="logo" src="./logo.png" alt="双人对战棋局 图标">
+  <h1>双人对战<span>棋局</span></h1>
+  <p class="lead">一台手机两个人轮流下，或者两台手机靠近一点、蓝牙直连对战。<br>六款棋类，联机时还能边下边聊。</p>
+
+  <div class="badges">
+    <span class="badge">版本 <b>v1.13</b></span>
+    <span class="badge">Android <b>5.0+</b></span>
+    <span class="badge">大小 <b>136 KB</b></span>
+    <span class="badge">无需联网 · <b>蓝牙直连</b></span>
+  </div>
+
+  <a class="dl" href="./board-games-v1.13.apk" download="board-games-v1.13.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
+    下载 APK
+  </a>
+  <p class="dlsub">直接点按钮即可下载 · 文件名 <code>board-games-v1.13.apk</code> · 已签名，可覆盖旧版本安装</p>
+</header>
+
+<main class="wrap">
+
+<section>
+  <p class="eyebrow">Games</p>
+  <h2>六款棋，各有各的玩法</h2>
+  <p class="sub">规则都按常见标准实现，落子在线的交叉点上，落子、悔棋、结算都有动画反馈。</p>
+  <div class="games">
+    <div class="g"><h3><i></i>五子棋</h3><p>17×17 棋盘，横竖斜任意方向连成五子即胜。木纹棋盘，落子有回弹动画。</p></div>
+    <div class="g fast"><h3><i></i>五子棋 · 快手版</h3><p>同样 17×17，但每手只有 <b>30 秒</b>。倒计时走完还没落子，直接判负；悔棋不重新计时。</p></div>
+    <div class="g"><h3><i></i>黑白棋</h3><p>8×8 翻转棋。落子夹住对方棋子即翻面，终局子多者胜。</p></div>
+    <div class="g"><h3><i></i>四子棋</h3><p>竖着落子、横竖斜连成四子即胜，格子满了算平局。</p></div>
+    <div class="g"><h3><i></i>井字棋</h3><p>3×3 三连即胜，节奏最快的一款，适合开胃。</p></div>
+    <div class="g"><h3><i></i>点格棋</h3><p>轮流画线，谁封住一个方格就得分并继续落手，讲究布局与让子。</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Bluetooth</p>
+  <h2>两台手机，蓝牙直连</h2>
+  <p class="sub">不用连 Wi-Fi、不用注册账号、不经过服务器。先用系统蓝牙把两台手机配对，然后在 App 里一个开房、一个加入。</p>
+  <ol class="steps">
+    <li><b>配对</b>：在两台手机的系统蓝牙设置里互相配对一次（只需一次，之后一直有效）。</li>
+    <li><b>开房 / 加入</b>：A 手机点<em>开房</em>并选棋局；B 手机点<em>加入</em>，从已配对设备列表里选 A。</li>
+    <li><b>选先手</b>：每一局开局前都会重新问一次谁先手，不会沿用上一局的顺序。</li>
+    <li><b>下棋</b>：落子实时同步；悔棋只能悔自己刚下的那一手，每手限一次，且要对方同步确认。</li>
+  </ol>
+</section>
+
+<section>
+  <p class="eyebrow">Chat</p>
+  <h2>边下边聊，不打断对局</h2>
+  <p class="sub">聊天是独立的一层，盖在棋盘上，随时跳进跳出，局不会停。</p>
+  <div class="notes">
+    <div class="note">
+      <div class="ic">💬</div>
+      <div><b>随时切换</b><p>顶栏气泡按钮进聊天，点左上角箭头就回到棋盘，局面原样还在。快手版的 30 秒也不会因为聊天而暂停。</p></div>
+    </div>
+    <div class="note">
+      <div class="ic">🔔</div>
+      <div><b>三层提醒</b><p>应用内顶部横幅（任何界面都会滑出）、顶栏未读数字、系统通知。App 切到后台或锁屏时由系统通知推送，点通知直接回到聊天页。</p></div>
+    </div>
+    <div class="note">
+      <div class="ic">🗂️</div>
+      <div><b>按对手分开存</b><p>聊天记录按对方蓝牙设备名分别保存，每对最多 80 条，重开 App 也还在。清空需要点两次确认。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Screens</p>
+  <h2>长这样</h2>
+  <div class="shots">
+    <figure class="shot"><img src="./shots/gomoku.webp" alt="五子棋 17×17 棋盘"><figcaption>17×17 木纹棋盘，棋子落在交叉点</figcaption></figure>
+    <figure class="shot"><img src="./shots/blitz.webp" alt="快手版倒计时"><figcaption>快手版：每手 30 秒，倒数条见底判负</figcaption></figure>
+    <figure class="shot"><img src="./shots/first.webp" alt="开局选先手"><figcaption>每局开局都重新选谁先手</figcaption></figure>
+    <figure class="shot"><img src="./shots/chat.webp" alt="对局中聊天"><figcaption>对局中跳去聊天，切回来接着下</figcaption></figure>
+    <figure class="shot"><img src="./shots/push.webp" alt="消息提醒"><figcaption>对局中的消息横幅 + 顶栏未读数字</figcaption></figure>
+    <figure class="shot"><img src="./shots/stats.webp" alt="按棋局分开的战绩"><figcaption>战绩按「对手 + 棋局」分开记，两台手机一致</figcaption></figure>
+  </div>
+  <div class="duo">
+    <figure class="shot"><img src="./shots/cheer.webp" alt="赢家喝彩动画"><figcaption>赢了：撒花 + 喝彩</figcaption></figure>
+    <figure class="shot"><img src="./shots/sigh.webp" alt="输家真遗憾动画"><figcaption>输了：乌云 + 真遗憾</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Install</p>
+  <h2>安装三步</h2>
+  <ol class="steps">
+    <li>点上面的<b>下载 APK</b>，用手机浏览器下载（微信里可能打不开，点右上角「在浏览器中打开」）。</li>
+    <li>点开下载好的文件安装；系统若提示不允许，去设置里允许<em>本浏览器/文件管理器</em>安装未知来源的应用。</li>
+    <li>首次启动若弹出<b>通知权限</b>，允许它，后台时的消息推送才有效；不允许只影响系统通知，应用内提示照常。</li>
+  </ol>
+  <div class="tip">
+    <b>升级说明：</b>新版本都是同一个签名，直接覆盖安装即可，战绩和聊天记录都会保留。若之前装过别的来源的同名 App，需先卸载再装（签名不同无法覆盖）。
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Changelog</p>
+  <h2>更新到 v1.13</h2>
+  <ul class="log">
+    <li class="now"><span class="v">v1.13</span><span>新增蓝牙聊天模块：独立面板、未读数字、应用内横幅、后台系统通知；聊天不暂停对局与倒计时。</span></li>
+    <li><span class="v">v1.12</span><span>修掉「我先手」在加入方视角错位的问题；房主开新局、再来一局、重开都会重新选先手。</span></li>
+    <li><span class="v">v1.11</span><span>悔棋只能悔自己下的那一手、每手限一次；快手版悔棋不重置 30 秒。</span></li>
+    <li><span class="v">v1.10</span><span>每局开局前由玩家自己选谁先手，不再固定房主先下。</span></li>
+    <li><span class="v">v1.9</span><span>重开一局需征得对方同意，同意后不计输赢；对方拒绝则继续当前局。</span></li>
+    <li><span class="v">v1.8</span><span>新图标；终局加入「喝彩 / 真遗憾」动画。</span></li>
+    <li><span class="v">v1.7</span><span>五子棋·快手版（30 秒一手、超时判负），单独记战绩。</span></li>
+    <li><span class="v">v1.6</span><span>战绩按「对手 + 棋局」两层分开记录，两台手机互相同步。</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>双人对战棋局 · 个人项目，六款棋全部本地运行，不收集任何数据。<br>蓝牙只用于两台手机之间直连通信。</p>
+</footer>
+
+</body>
+</html>
