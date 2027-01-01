@@ -6,8 +6,8 @@ set -euo pipefail
 TOKEN="${GH_TOKEN:?用法：GH_TOKEN=xxx bash publish.sh [仓库名]}"
 REPO="${1:-doubao-board-games}"
 API="https://api.github.com"
-APK="docs/board-games-v1.13.apk"
-TAG="v1.13"
+APK="docs/board-games-v1.14.apk"
+TAG="v1.14"
 AUTH=(-H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
 
 cd "$(dirname "$0")"
@@ -29,7 +29,7 @@ if [ ! -d .git ]; then git init -q; fi
 git config user.email "$login@users.noreply.github.com"
 git config user.name "$login"
 git add -A
-git commit -qm "release $TAG: 双人对战棋局（六款棋 + 蓝牙联机 + 聊天）" || true
+git commit -qm "release $TAG: 双人对战棋局（八款棋 + 蓝牙联机 + 聊天）" || true
 git branch -M main
 git remote remove origin 2>/dev/null || true
 git remote add origin "https://x-access-token:$TOKEN@github.com/$login/$REPO.git"
@@ -41,7 +41,7 @@ rel=$(curl -s "${AUTH[@]}" "$API/repos/$login/$REPO/releases/tags/$TAG")
 rel_id=$(printf '%s' "$rel" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id") or "")')
 if [ -z "$rel_id" ]; then
   rel=$(curl -sf -X POST "${AUTH[@]}" "$API/repos/$login/$REPO/releases" \
-    -d "{\"tag_name\":\"$TAG\",\"name\":\"v1.13 · 双人对战棋局\",\"body\":\"六款棋类，同屏轮流或蓝牙联机对战；本次新增蓝牙聊天模块（不暂停对局 + 后台通知）。\",\"draft\":false,\"prerelease\":false}")
+    -d "{\"tag_name\":\"$TAG\",\"name\":\"v1.13 · 双人对战棋局\",\"body\":\"八款棋类，同屏轮流或蓝牙联机对战；本次新增中国象棋与国际象棋。\",\"draft\":false,\"prerelease\":false}")
   rel_id=$(printf '%s' "$rel" | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])')
   echo "→ 已创建 Release $TAG"
 fi

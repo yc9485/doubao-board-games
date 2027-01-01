@@ -20,7 +20,6 @@ echo "[2/6] aapt2 link"
 $BT/aapt2 link -o build/base.apk -I "$PLATFORM" \
   --manifest AndroidManifest.xml -A assets \
   --java build/gen --min-sdk-version 21 --target-sdk-version 34 \
-  --version-code 1 --version-name "1.0" \
   build/res.zip
 
 echo "[3/6] javac"

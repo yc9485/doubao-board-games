@@ -257,6 +257,55 @@
   .dbox.new{animation:fadeIn .26s ease}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   .ddot{fill:#7c8698}
+  .tk-red{background:radial-gradient(circle at 34% 26%,#ffd6c7,#c0442e 56%,#7d2416);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+
+  /* ---------- 中国象棋 ---------- */
+  .xqWrap{
+    position:relative;width:100%;border-radius:14px;overflow:hidden;
+    background:radial-gradient(120% 92% at 50% 2%,#ecd8b2,#d3b184 60%,#bd9a68);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 -1px 0 rgba(90,60,20,.22),0 20px 44px -26px #000;
+  }
+  .xqSvg{display:block;width:100%;height:auto}
+  .xqLine line{stroke:rgba(97,65,27,.6);stroke-width:1.5;stroke-linecap:round}
+  .xqFrame{fill:none;stroke:rgba(91,60,23,.8);stroke-width:3.2}
+  .xqMark path{fill:none;stroke:rgba(97,65,27,.5);stroke-width:1.6;stroke-linecap:round}
+  .xqRiver{font-family:serif;font-size:29px;letter-spacing:9px;fill:rgba(97,65,27,.4);text-anchor:middle;dominant-baseline:central}
+  .xqDot{fill:rgba(178,66,44,.4)}
+  .xqRing{fill:none;stroke:rgba(198,66,42,.72);stroke-width:3;stroke-dasharray:7 6}
+  .xqPiece circle{fill:url(#xqFace);filter:drop-shadow(0 2px 3px rgba(58,38,14,.42))}
+  .xqPiece text{font-family:serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+  .xqPiece.r text{fill:#ab3520}
+  .xqPiece.b text{fill:#1f2530}
+  .xqPiece.r circle{stroke:#ad3b24;stroke-width:2;stroke-opacity:.85}
+  .xqPiece.b circle{stroke:#232a36;stroke-width:2;stroke-opacity:.85}
+  .xqPiece.last circle{stroke-width:3.6;stroke-opacity:1}
+  .xqPiece.sel circle{stroke:#e08f28;stroke-width:4;stroke-opacity:1;filter:drop-shadow(0 0 8px rgba(255,186,88,.9))}
+  .xqHit{position:absolute;left:0;top:0;right:0;bottom:0;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+  /* ---------- 国际象棋 ---------- */
+  .chWrap{
+    border-radius:14px;overflow:hidden;background:#3b2c1c;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 20px 44px -26px #000;
+  }
+  .chBoard{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#3b2c1c}
+  .chCell{
+    position:relative;aspect-ratio:1;border:0;padding:0;display:block;cursor:pointer;
+    background:#ead9bd;-webkit-tap-highlight-color:transparent;transition:filter .12s;
+  }
+  .chCell.dk{background:#9a764d}
+  .chCell:active{filter:brightness(1.06)}
+  .chCell.last::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;box-shadow:inset 0 0 0 3px rgba(214,160,52,.6)}
+  .chCell.sel::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;box-shadow:inset 0 0 0 3px rgba(226,170,60,.95),inset 0 0 20px rgba(255,196,88,.55)}
+  .chPc{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+  .chPc text{font-size:84px;paint-order:stroke;stroke-width:1.4px}
+  .chPc text.w{fill:#fdf8ee;stroke:#2a2116}
+  .chPc text.b{fill:#1b1712;stroke:#cdbb9a}
+  .chMv{
+    position:absolute;left:50%;top:50%;width:28%;height:28%;border-radius:50%;
+    transform:translate(-50%,-50%);background:rgba(46,32,16,.34);pointer-events:none;
+  }
+  .chMv.cap{width:86%;height:86%;background:transparent;box-shadow:inset 0 0 0 4px rgba(196,58,38,.7)}
+  .status .tag.warn{color:#ffbfa6;border-color:rgba(255,110,80,.45);background:rgba(255,86,54,.16)}
 
   /* ---------- 联机 ---------- */
   .onlineCard{
@@ -589,7 +638,7 @@
     <button class="iconbtn hidden" id="backBtn" type="button" aria-label="返回棋局列表">←</button>
     <div class="h-title">
       <span id="gameTitle">棋局合集</span>
-      <small id="gameSub">双人同屏 · 轮流出手 · v1.13</small>
+      <small id="gameSub">双人同屏 · 轮流出手 · v1.14</small>
     </div>
     <button class="iconbtn hidden" id="chatBtn" type="button" aria-label="聊天"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M20.5 11.4a7.9 7.9 0 0 1-8.4 7.9 9 9 0 0 1-2.7-.4L4.5 21l1.3-3.6a7.7 7.7 0 0 1-2.3-6a7.9 7.9 0 0 1 8.4-7.9a7.9 7.9 0 0 1 8.6 7.9z"/><circle cx="8.4" cy="11.7" r="1.05" fill="currentColor" stroke="none"/><circle cx="12.6" cy="11.7" r="1.05" fill="currentColor" stroke="none"/><circle cx="16.8" cy="11.7" r="1.05" fill="currentColor" stroke="none"/></svg></button>
     <button class="iconbtn" id="soundBtn" type="button" aria-label="音效开关">♪</button>
@@ -1112,7 +1161,682 @@
   };
 
   /* ================= 控制器 ================= */
-  var GAMES = [Gomoku, Blitz, Reversi, Connect, TTT, Dots];
+  /* ================= 中国象棋 ================= */
+  var Xiangqi = (function(){
+    var W = 700, H = 788, PAD = 58;
+    var SX = (W - PAD * 2) / 8, SY = (H - PAD * 2) / 9;
+    var R = Math.min(SX, SY) * 0.45;
+    var FS = R * 1.14;
+
+    var NR = { K:'帅', A:'仕', B:'相', N:'马', R:'车', C:'炮', P:'兵' };
+    var NB = { K:'将', A:'士', B:'象', N:'马', R:'车', C:'炮', P:'卒' };
+
+    function px(x){ return +(PAD + x * SX).toFixed(2); }
+    function py(y){ return +(PAD + y * SY).toFixed(2); }
+
+    function inPal(x, y, s){
+      if(x < 3 || x > 5) return false;
+      return s === 1 ? (y >= 7 && y <= 9) : (y >= 0 && y <= 2);
+    }
+
+    function init(){
+      var b = new Array(90).fill(null);
+      var order = ['R','N','B','A','K','A','B','N','R'];
+      for(var x = 0; x < 9; x++){
+        b[x] = { s:2, t:order[x] };
+        b[81 + x] = { s:1, t:order[x] };
+      }
+      b[19] = { s:2, t:'C' }; b[25] = { s:2, t:'C' };
+      b[64] = { s:1, t:'C' }; b[70] = { s:1, t:'C' };
+      for(var x2 = 0; x2 < 9; x2 += 2){
+        b[27 + x2] = { s:2, t:'P' };
+        b[54 + x2] = { s:1, t:'P' };
+      }
+      return { b:b, turn:1, over:false, winner:0, sel:-1, last:-1, from:-1,
+               moves:0, check:0, mate:false, stale:false };
+    }
+
+    // 不走自杀检查的走法
+    function raw(b, i){
+      var p = b[i];
+      if(!p) return [];
+      var x = i % 9, y = (i / 9) | 0, s = p.s, out = [], k;
+
+      function put(nx, ny){
+        if(nx < 0 || nx > 8 || ny < 0 || ny > 9) return false;
+        var j = ny * 9 + nx, q = b[j];
+        if(q && q.s === s) return false;
+        out.push(j);
+        return !q;
+      }
+
+      var t = p.t;
+
+      if(t === 'R' || t === 'C'){
+        var D = [[1,0],[-1,0],[0,1],[0,-1]];
+        for(k = 0; k < 4; k++){
+          var nx = x + D[k][0], ny = y + D[k][1], block = false;
+          while(nx >= 0 && nx <= 8 && ny >= 0 && ny <= 9){
+            var q = b[ny * 9 + nx];
+            if(t === 'R'){
+              if(!q) out.push(ny * 9 + nx);
+              else { if(q.s !== s) out.push(ny * 9 + nx); break; }
+            }else{
+              if(!block){
+                if(!q) out.push(ny * 9 + nx);
+                else block = true;
+              }else if(q){
+                if(q.s !== s) out.push(ny * 9 + nx);
+                break;
+              }
+            }
+            nx += D[k][0]; ny += D[k][1];
+          }
+        }
+      }else if(t === 'N'){
+        var NM = [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+        for(k = 0; k < 8; k++){
+          var mx = x + NM[k][0], my = y + NM[k][1];
+          if(mx < 0 || mx > 8 || my < 0 || my > 9) continue;
+          var lx = x + (NM[k][0] === 2 ? 1 : NM[k][0] === -2 ? -1 : 0);
+          var ly = y + (NM[k][1] === 2 ? 1 : NM[k][1] === -2 ? -1 : 0);
+          if(b[ly * 9 + lx]) continue;
+          put(mx, my);
+        }
+      }else if(t === 'B'){
+        var BD = [[2,2],[2,-2],[-2,2],[-2,-2]];
+        for(k = 0; k < 4; k++){
+          var bx = x + BD[k][0], by = y + BD[k][1];
+          if(bx < 0 || bx > 8 || by < 0 || by > 9) continue;
+          if(b[(y + BD[k][1] / 2) * 9 + (x + BD[k][0] / 2)]) continue;
+          if(s === 1 ? by < 5 : by > 4) continue;
+          put(bx, by);
+        }
+      }else if(t === 'A'){
+        var AD = [[1,1],[1,-1],[-1,1],[-1,-1]];
+        for(k = 0; k < 4; k++){
+          var ax = x + AD[k][0], ay = y + AD[k][1];
+          if(!inPal(ax, ay, s)) continue;
+          put(ax, ay);
+        }
+      }else if(t === 'K'){
+        var KD = [[0,1],[0,-1],[1,0],[-1,0]];
+        for(k = 0; k < 4; k++){
+          var kx = x + KD[k][0], ky = y + KD[k][1];
+          if(!inPal(kx, ky, s)) continue;
+          put(kx, ky);
+        }
+      }else if(t === 'P'){
+        var fy = y + (s === 1 ? -1 : 1);
+        if(fy >= 0 && fy <= 9) put(x, fy);
+        if(s === 1 ? y <= 4 : y >= 5){ put(x - 1, y); put(x + 1, y); }
+      }
+      return out;
+    }
+
+    function king(b, s){
+      for(var i = 0; i < 90; i++){ var p = b[i]; if(p && p.s === s && p.t === 'K') return i; }
+      return -1;
+    }
+
+    // pos 是否被 by 方攻击（含将帅照面）
+    function atk(b, pos, by){
+      if(pos < 0) return false;
+      var x = pos % 9, y = (pos / 9) | 0, k, q;
+      var D = [[1,0],[-1,0],[0,1],[0,-1]];
+      for(k = 0; k < 4; k++){
+        var nx = x + D[k][0], ny = y + D[k][1], hit = 0;
+        while(nx >= 0 && nx <= 8 && ny >= 0 && ny <= 9){
+          q = b[ny * 9 + nx];
+          if(q){
+            if(hit === 0){
+              if(q.s === by && q.t === 'R') return true;
+              if(q.s === by && q.t === 'K' && D[k][1] !== 0) return true;
+              hit = 1;
+            }else{
+              if(q.s === by && q.t === 'C') return true;
+              break;
+            }
+          }
+          nx += D[k][0]; ny += D[k][1];
+        }
+      }
+      var NM = [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+      for(k = 0; k < 8; k++){
+        var mx = x + NM[k][0], my = y + NM[k][1];
+        if(mx < 0 || mx > 8 || my < 0 || my > 9) continue;
+        q = b[my * 9 + mx];
+        if(!q || q.s !== by || q.t !== 'N') continue;
+        var lx = mx + (NM[k][0] === 2 ? -1 : NM[k][0] === -2 ? 1 : 0);
+        var ly = my + (NM[k][1] === 2 ? -1 : NM[k][1] === -2 ? 1 : 0);
+        if(!b[ly * 9 + lx]) return true;
+      }
+      var fy = y + (by === 1 ? 1 : -1);
+      if(fy >= 0 && fy <= 9){
+        q = b[fy * 9 + x];
+        if(q && q.s === by && q.t === 'P') return true;
+      }
+      for(k = 0; k < 2; k++){
+        var sx = x + (k === 0 ? -1 : 1);
+        if(sx < 0 || sx > 8) continue;
+        q = b[y * 9 + sx];
+        if(q && q.s === by && q.t === 'P' && (by === 1 ? y <= 4 : y >= 5)) return true;
+      }
+      return false;
+    }
+
+    function legal(s, from, side){
+      if(side == null) side = s.turn;
+      var b = s.b, p = b[from];
+      if(!p || p.s !== side) return [];
+      var mv = raw(b, from), out = [], k;
+      for(k = 0; k < mv.length; k++){
+        var to = mv[k], tg = b[to];
+        if(tg && tg.t === 'K') continue;
+        var nb = b.slice();
+        nb[to] = nb[from]; nb[from] = null;
+        if(atk(nb, king(nb, side), 3 - side)) continue;
+        out.push(to);
+      }
+      return out;
+    }
+
+    function has(s, side){
+      var b = s.b;
+      for(var i = 0; i < 90; i++){
+        if(!b[i] || b[i].s !== side) continue;
+        if(legal(s, i, side).length) return true;
+      }
+      return false;
+    }
+
+    function apply(s, a, b2){
+      var b = s.b, p = b[a];
+      if(!p || p.s !== s.turn) return false;
+      if(legal(s, a, s.turn).indexOf(b2) < 0) return false;
+      b[b2] = p; b[a] = null;
+      s.from = a; s.last = b2; s.sel = -1; s.moves++;
+      s.turn = 3 - s.turn;
+      var chk = atk(b, king(b, s.turn), 3 - s.turn);
+      if(!has(s, s.turn)){
+        s.over = true;
+        s.winner = 3 - s.turn;
+        if(chk) s.mate = true; else s.stale = true;
+        s.check = 0;
+      }else{
+        s.check = chk ? s.turn : 0;
+      }
+      return true;
+    }
+
+    function tap(s, rawStr){
+      var str = String(rawStr), b = s.b;
+      if(s.over) return false;
+      if(str.slice(0, 2) === 's:'){
+        var si = Number(str.slice(2));
+        if(!(si >= 0 && si < 90) || !b[si] || b[si].s !== s.turn) return false;
+        s.sel = si;
+        return true;
+      }
+      if(str.indexOf('-') > 0){
+        var pp = str.split('-'), a = Number(pp[0]), t2 = Number(pp[1]);
+        if(!(a >= 0 && a < 90) || !(t2 >= 0 && t2 < 90)) return false;
+        return apply(s, a, t2);
+      }
+      var i = Number(str);
+      if(!(i >= 0 && i < 90)) return false;
+      if(s.sel >= 0 && b[s.sel] && b[s.sel].s === s.turn){
+        if(i === s.sel){ s.sel = -1; return true; }
+        if(legal(s, s.sel, s.turn).indexOf(i) >= 0) return apply(s, s.sel, i);
+      }
+      if(b[i] && b[i].s === s.turn){ s.sel = i; return true; }
+      if(s.sel >= 0){ s.sel = -1; return true; }
+      return false;
+    }
+
+    function hit(fx, fy){
+      var x = fx * W, y = fy * H;
+      var c = Math.round((x - PAD) / SX), r = Math.round((y - PAD) / SY);
+      if(c < 0 || c > 8 || r < 0 || r > 9) return -1;
+      var dx = (x - (PAD + c * SX)) / SX, dy = (y - (PAD + r * SY)) / SY;
+      if(dx * dx + dy * dy > 0.34) return -1;
+      return r * 9 + c;
+    }
+
+    function piece(p, x, y, sel, last){
+      var nm = (p.s === 1 ? NR : NB)[p.t];
+      return '<g class="xqPiece ' + (p.s === 1 ? 'r' : 'b') + (sel ? ' sel' : '') + (last || sel ? ' lit' : '') + '">'
+        + '<circle cx="' + x + '" cy="' + y + '" r="' + R.toFixed(2) + '"/>'
+        + '<text x="' + x + '" y="' + (y + 1.5).toFixed(2) + '" font-size="' + FS.toFixed(1) + '">' + nm + '</text>'
+        + '</g>';
+    }
+
+    function render(s){
+      var b = s.b, i, k, p;
+      var h = '<div class="xqWrap"><svg class="xqSvg" viewBox="0 0 ' + W + ' ' + H + '">';
+      h += '<defs><radialGradient id="xqFace" cx="36%" cy="28%" r="78%">'
+         + '<stop offset="0%" stop-color="#fffaf0"/><stop offset="58%" stop-color="#f3e2bf"/>'
+         + '<stop offset="100%" stop-color="#d6ba8c"/></radialGradient></defs>';
+
+      h += '<g class="xqLine">';
+      for(k = 0; k < 10; k++){
+        h += '<line x1="' + px(0) + '" y1="' + py(k) + '" x2="' + px(8) + '" y2="' + py(k) + '"/>';
+      }
+      for(k = 0; k < 9; k++){
+        if(k === 0 || k === 8){
+          h += '<line x1="' + px(k) + '" y1="' + py(0) + '" x2="' + px(k) + '" y2="' + py(9) + '"/>';
+        }else{
+          h += '<line x1="' + px(k) + '" y1="' + py(0) + '" x2="' + px(k) + '" y2="' + py(4) + '"/>'
+             + '<line x1="' + px(k) + '" y1="' + py(5) + '" x2="' + px(k) + '" y2="' + py(9) + '"/>';
+        }
+      }
+      h += '<line x1="' + px(3) + '" y1="' + py(0) + '" x2="' + px(5) + '" y2="' + py(2) + '"/>'
+         + '<line x1="' + px(5) + '" y1="' + py(0) + '" x2="' + px(3) + '" y2="' + py(2) + '"/>'
+         + '<line x1="' + px(3) + '" y1="' + py(7) + '" x2="' + px(5) + '" y2="' + py(9) + '"/>'
+         + '<line x1="' + px(5) + '" y1="' + py(7) + '" x2="' + px(3) + '" y2="' + py(9) + '"/>';
+      h += '</g>';
+
+      h += '<rect class="xqFrame" x="' + px(0) + '" y="' + py(0) + '" width="' + (8 * SX).toFixed(2)
+         + '" height="' + (9 * SY).toFixed(2) + '" rx="2"/>';
+
+      var marks = [[1,2],[7,2],[1,7],[7,7],[0,3],[2,3],[4,3],[6,3],[8,3],[0,6],[2,6],[4,6],[6,6],[8,6]];
+      h += '<g class="xqMark">';
+      for(k = 0; k < marks.length; k++){
+        var mx = px(marks[k][0]), my = py(marks[k][1]), o = SX * 0.15, L = SX * 0.22;
+        for(i = 0; i < 4; i++){
+          var sx = i < 2 ? -1 : 1, sy = (i === 0 || i === 2) ? -1 : 1;
+          var ax = mx + sx * o, ay = my + sy * o;
+          h += '<path d="M' + (ax - sx * L).toFixed(2) + ' ' + ay.toFixed(2)
+             + 'H' + ax.toFixed(2) + 'V' + (ay - sy * L).toFixed(2) + '"/>';
+        }
+      }
+      h += '</g>';
+
+      var ry = (py(4) + py(5)) / 2;
+      h += '<text class="xqRiver" x="' + px(2) + '" y="' + ry.toFixed(2) + '">楚河</text>'
+         + '<text class="xqRiver" x="' + px(6) + '" y="' + ry.toFixed(2) + '">汉界</text>';
+
+      // 可走点
+      if(!s.over && s.sel >= 0 && b[s.sel] && b[s.sel].s === s.turn){
+        var mv = legal(s, s.sel, s.turn);
+        for(k = 0; k < mv.length; k++){
+          var tx = px(mv[k] % 9), ty = py((mv[k] / 9) | 0);
+          if(b[mv[k]]) h += '<circle class="xqRing" cx="' + tx + '" cy="' + ty + '" r="' + (R * 1.04).toFixed(2) + '"/>';
+          else h += '<circle class="xqDot" cx="' + tx + '" cy="' + ty + '" r="' + (R * 0.26).toFixed(2) + '"/>';
+        }
+      }
+
+      for(i = 0; i < 90; i++){
+        p = b[i];
+        if(!p) continue;
+        h += piece(p, px(i % 9), py((i / 9) | 0), i === s.sel, i === s.last);
+      }
+
+      h += '</svg><div class="xqHit" data-goban="1"></div></div>';
+      return h;
+    }
+
+    function miniIcon(){
+      var h = '<svg viewBox="0 0 120 72"><rect x="24" y="0.5" width="72" height="71" rx="4" fill="#d7b481"/>';
+      h += '<g stroke="rgba(88,58,20,.42)" stroke-width=".55">';
+      for(var i = 0; i < 9; i++) h += '<line x1="' + (24 + i * 9) + '" y1="0.5" x2="' + (24 + i * 9) + '" y2="71.5"/>';
+      for(var j = 0; j < 10; j++) h += '<line x1="24" y1="' + (0.5 + j * 7.1).toFixed(1) + '" x2="96" y2="' + (0.5 + j * 7.1).toFixed(1) + '"/>';
+      h += '</g>';
+      h += '<circle cx="42" cy="14.7" r="5.9" fill="#f8ecd2" stroke="#a8392a" stroke-width="1.1"/><text x="42" y="15.1" font-size="7" fill="#a8392a" text-anchor="middle" dominant-baseline="central" font-family="serif">帅</text>';
+      h += '<circle cx="78" cy="50.2" r="5.9" fill="#f8ecd2" stroke="#232833" stroke-width="1.1"/><text x="78" y="50.6" font-size="7" fill="#232833" text-anchor="middle" dominant-baseline="central" font-family="serif">将</text>';
+      return h + '</svg>';
+    }
+
+    function wire(s){ return s.from + '-' + s.last; }
+
+    function status(s){
+      if(s.over){
+        if(!s.winner) return '双方僵持 · 和棋';
+        var w = '<b>' + this.names[s.winner - 1] + '</b>';
+        if(s.mate) return w + ' 将死';
+        if(s.stale) return w + ' 困毙';
+        return w + ' 获胜';
+      }
+      var c = s.check === s.turn ? '<span class="tag warn">将军</span>' : '';
+      return '<b>' + this.names[s.turn - 1] + '</b> 走子' + c;
+    }
+
+    function meta(s){
+      var a = 0, c = 0;
+      for(var i = 0; i < 90; i++){ if(s.b[i]){ if(s.b[i].s === 1) a++; else c++; } }
+      return '第 ' + s.moves + ' 手 · 红 ' + a + ' 子 · 黑 ' + c + ' 子';
+    }
+
+    function result(s){
+      if(s.mate) return '将死，主帅无路可走';
+      if(s.stale) return '无子可动，困毙判负';
+      return '双方僵持，握手言和';
+    }
+
+    return {
+      key:'xiangqi', title:'中国象棋', short:'象棋',
+      desc:'9×10 棋盘，红先黑后，将死或困毙对方获胜',
+      names:['红方','黑方'], tokens:['tk-red','tk-b'],
+      mini: miniIcon(),
+      init:init, tap:tap, render:render, hit:hit, wire:wire,
+      status:status, meta:meta, result:result
+    };
+  })();
+
+  /* ================= 国际象棋 ================= */
+  var Chess = (function(){
+    var GLYPH = { K:'♚', Q:'♛', R:'♜', B:'♝', N:'♞', P:'♟' };
+
+    function init(){
+      var b = new Array(64).fill(null);
+      var order = ['R','N','B','Q','K','B','N','R'];
+      for(var x = 0; x < 8; x++){
+        b[x] = { s:2, t:order[x] };
+        b[56 + x] = { s:1, t:order[x] };
+        b[8 + x] = { s:2, t:'P' };
+        b[48 + x] = { s:1, t:'P' };
+      }
+      return { b:b, turn:1, over:false, winner:0, sel:-1, last:-1, from:-1,
+               moves:0, check:0, mate:false, stale:false, promo:false,
+               cr:{ wK:true, wQ:true, bK:true, bQ:true }, ep:-1 };
+    }
+
+    function raw(b, i, ep){
+      var p = b[i];
+      if(!p) return [];
+      var x = i % 8, y = (i / 8) | 0, s = p.s, t = p.t, out = [], k, nx, ny, q;
+
+      function put(nx2, ny2){
+        if(nx2 < 0 || nx2 > 7 || ny2 < 0 || ny2 > 7) return false;
+        var j = ny2 * 8 + nx2;
+        q = b[j];
+        if(q && q.s === s) return false;
+        out.push(j);
+        return !q;
+      }
+
+      if(t === 'P'){
+        var dir = s === 1 ? -1 : 1;
+        ny = y + dir;
+        if(ny >= 0 && ny < 8 && !b[ny * 8 + x]){
+          out.push(ny * 8 + x);
+          if(s === 1 ? y === 6 : y === 1){
+            if(!b[(y + dir * 2) * 8 + x]) out.push((y + dir * 2) * 8 + x);
+          }
+        }
+        for(k = 0; k < 2; k++){
+          nx = x + (k === 0 ? -1 : 1); ny = y + dir;
+          if(nx < 0 || nx > 7 || ny < 0 || ny > 7) continue;
+          q = b[ny * 8 + nx];
+          if(q && q.s !== s) out.push(ny * 8 + nx);
+        }
+        if(ep >= 0 && ((ep / 8) | 0) === y + dir && Math.abs((ep % 8) - x) === 1) out.push(ep);
+      }else if(t === 'N'){
+        var NM = [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+        for(k = 0; k < 8; k++) put(x + NM[k][0], y + NM[k][1]);
+      }else if(t === 'K'){
+        var KD = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+        for(k = 0; k < 8; k++) put(x + KD[k][0], y + KD[k][1]);
+      }else{
+        var D = [];
+        if(t !== 'B') D.push([1,0],[-1,0],[0,1],[0,-1]);
+        if(t !== 'R') D.push([1,1],[1,-1],[-1,1],[-1,-1]);
+        for(k = 0; k < D.length; k++){
+          nx = x + D[k][0]; ny = y + D[k][1];
+          while(put(nx, ny)){ nx += D[k][0]; ny += D[k][1]; }
+        }
+      }
+      return out;
+    }
+
+    function king(b, s){
+      for(var i = 0; i < 64; i++){ var p = b[i]; if(p && p.s === s && p.t === 'K') return i; }
+      return -1;
+    }
+
+    function atk(b, pos, by){
+      if(pos < 0) return false;
+      var x = pos % 8, y = (pos / 8) | 0, k, q;
+      var py = y + (by === 1 ? 1 : -1);
+      if(py >= 0 && py < 8){
+        for(k = 0; k < 2; k++){
+          var bx = x + (k === 0 ? -1 : 1);
+          if(bx < 0 || bx > 7) continue;
+          q = b[py * 8 + bx];
+          if(q && q.s === by && q.t === 'P') return true;
+        }
+      }
+      var NM = [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+      for(k = 0; k < 8; k++){
+        var mx = x + NM[k][0], my = y + NM[k][1];
+        if(mx < 0 || mx > 7 || my < 0 || my > 7) continue;
+        q = b[my * 8 + mx];
+        if(q && q.s === by && q.t === 'N') return true;
+      }
+      var KD = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      for(k = 0; k < 8; k++){
+        var kx = x + KD[k][0], ky = y + KD[k][1];
+        if(kx < 0 || kx > 7 || ky < 0 || ky > 7) continue;
+        q = b[ky * 8 + kx];
+        if(q && q.s === by && q.t === 'K') return true;
+      }
+      var D = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      for(k = 0; k < 8; k++){
+        var nx = x + D[k][0], ny = y + D[k][1], step = 0, diag = D[k][0] !== 0 && D[k][1] !== 0;
+        while(nx >= 0 && nx < 8 && ny >= 0 && ny < 8){
+          q = b[ny * 8 + nx];
+          if(q){
+            if(q.s === by){
+              if(q.t === 'Q') return true;
+              if(diag ? q.t === 'B' : q.t === 'R') return true;
+              if(step === 0 && q.t === 'K') return true;
+            }
+            break;
+          }
+          step++;
+          nx += D[k][0]; ny += D[k][1];
+        }
+      }
+      return false;
+    }
+
+    function legal(s, from, side){
+      if(side == null) side = s.turn;
+      var b = s.b, p = b[from];
+      if(!p || p.s !== side) return [];
+      var out = raw(b, from, s.ep), k;
+
+      if(p.t === 'K'){
+        var home = side === 1 ? 60 : 4, cr = s.cr;
+        if(from === home && !atk(b, home, 3 - side)){
+          var kSide = side === 1 ? cr.wK : cr.bK;
+          var qSide = side === 1 ? cr.wQ : cr.bQ;
+          if(kSide && b[home + 3] && b[home + 3].t === 'R' && b[home + 3].s === side
+             && !b[home + 1] && !b[home + 2]
+             && !atk(b, home + 1, 3 - side) && !atk(b, home + 2, 3 - side)) out.push(home + 2);
+          if(qSide && b[home - 4] && b[home - 4].t === 'R' && b[home - 4].s === side
+             && !b[home - 1] && !b[home - 2] && !b[home - 3]
+             && !atk(b, home - 1, 3 - side) && !atk(b, home - 2, 3 - side)) out.push(home - 2);
+        }
+      }
+
+      var ok = [];
+      for(k = 0; k < out.length; k++){
+        var to = out[k], tg = b[to];
+        if(tg && tg.t === 'K') continue;
+        var nb = b.slice();
+        nb[to] = nb[from]; nb[from] = null;
+        if(atk(nb, king(nb, side), 3 - side)) continue;
+        ok.push(to);
+      }
+      return ok;
+    }
+
+    function has(s, side){
+      for(var i = 0; i < 64; i++){
+        if(!s.b[i] || s.b[i].s !== side) continue;
+        if(legal(s, i, side).length) return true;
+      }
+      return false;
+    }
+
+    function clearCastle(s, i){
+      if(i === 63) s.cr.wK = false;
+      else if(i === 56) s.cr.wQ = false;
+      else if(i === 7) s.cr.bK = false;
+      else if(i === 0) s.cr.bQ = false;
+    }
+
+    function apply(s, a, b2){
+      var b = s.b, p = b[a];
+      if(!p || p.s !== s.turn) return false;
+      if(legal(s, a, s.turn).indexOf(b2) < 0) return false;
+      var cap = b[b2];
+      if(cap && cap.t === 'K') return false;
+
+      var pt = p.t, ps = p.s, row = (a / 8) | 0;
+      var isEp = (pt === 'P' && b2 === s.ep && !cap);
+      var castle = (pt === 'K' && Math.abs((b2 % 8) - (a % 8)) === 2);
+
+      b[b2] = p; b[a] = null;
+      if(isEp) b[row * 8 + (b2 % 8)] = null;
+      if(castle){
+        if(b2 % 8 === 6){ b[row * 8 + 5] = b[row * 8 + 7]; b[row * 8 + 7] = null; }
+        else { b[row * 8 + 3] = b[row * 8 + 0]; b[row * 8 + 0] = null; }
+      }
+
+      s.promo = false;
+      if(pt === 'P' && ((ps === 1 && ((b2 / 8) | 0) === 0) || (ps === 2 && ((b2 / 8) | 0) === 7))){
+        p.t = 'Q';
+        s.promo = true;
+      }
+
+      if(pt === 'K'){
+        if(ps === 1){ s.cr.wK = false; s.cr.wQ = false; }
+        else { s.cr.bK = false; s.cr.bQ = false; }
+      }
+      if(pt === 'R') clearCastle(s, a);
+      if(cap && cap.t === 'R') clearCastle(s, b2);
+
+      s.ep = (pt === 'P' && Math.abs(((b2 / 8) | 0) - row) === 2)
+        ? ((row + ((b2 / 8) | 0)) / 2) * 8 + (a % 8) : -1;
+
+      s.from = a; s.last = b2; s.sel = -1; s.moves++;
+      s.turn = 3 - s.turn;
+
+      var nk = king(b, s.turn);
+      var chk = nk >= 0 ? atk(b, nk, 3 - s.turn) : false;
+      s.check = chk ? s.turn : 0;
+      if(!has(s, s.turn)){
+        s.over = true;
+        s.winner = chk ? 3 - s.turn : 0;
+        if(chk) s.mate = true; else s.stale = true;
+        s.check = 0;
+      }
+      return true;
+    }
+
+    function tap(s, rawStr){
+      var str = String(rawStr), b = s.b;
+      if(s.over) return false;
+      if(str.slice(0, 2) === 's:'){
+        var si = Number(str.slice(2));
+        if(!(si >= 0 && si < 64) || !b[si] || b[si].s !== s.turn) return false;
+        s.sel = si;
+        return true;
+      }
+      if(str.indexOf('-') > 0){
+        var pp = str.split('-'), a = Number(pp[0]), t2 = Number(pp[1]);
+        if(!(a >= 0 && a < 64) || !(t2 >= 0 && t2 < 64)) return false;
+        return apply(s, a, t2);
+      }
+      var i = Number(str);
+      if(!(i >= 0 && i < 64)) return false;
+      if(s.sel >= 0 && b[s.sel] && b[s.sel].s === s.turn){
+        if(i === s.sel){ s.sel = -1; return true; }
+        if(legal(s, s.sel, s.turn).indexOf(i) >= 0) return apply(s, s.sel, i);
+      }
+      if(b[i] && b[i].s === s.turn){ s.sel = i; return true; }
+      if(s.sel >= 0){ s.sel = -1; return true; }
+      return false;
+    }
+
+    function render(s){
+      var b = s.b, i, h = '<div class="chWrap"><div class="chBoard">';
+      var hint = {}, hasHint = false;
+      if(!s.over && s.sel >= 0 && b[s.sel] && b[s.sel].s === s.turn){
+        var mv = legal(s, s.sel, s.turn);
+        for(i = 0; i < mv.length; i++){ hint[mv[i]] = b[mv[i]] ? 2 : 1; hasHint = true; }
+      }
+      for(i = 0; i < 64; i++){
+        var x = i % 8, y = (i / 8) | 0;
+        var cls = 'chCell ' + (((x + y) % 2 === 0) ? 'lt' : 'dk');
+        if(i === s.sel) cls += ' sel';
+        if(i === s.last) cls += ' last';
+        h += '<button type="button" class="' + cls + '" data-mv="' + i + '">';
+        if(b[i]){
+          var g = GLYPH[b[i].t];
+          h += '<svg class="chPc" viewBox="0 0 100 100"><text x="50" y="53" text-anchor="middle" dominant-baseline="central" class="'
+             + (b[i].s === 1 ? 'w' : 'b') + '">' + g + '</text></svg>';
+        }
+        if(hint[i] === 1) h += '<span class="chMv"></span>';
+        if(hint[i] === 2) h += '<span class="chMv cap"></span>';
+        h += '</button>';
+      }
+      return h + '</div></div>';
+    }
+
+    function miniIcon(){
+      var h = '<svg viewBox="0 0 120 72"><rect x="24" y="0.5" width="72" height="71" rx="4" fill="#e3cfab"/>';
+      for(var y = 0; y < 8; y++) for(var x = 0; x < 8; x++){
+        if((x + y) % 2) h += '<rect x="' + (24 + x * 9) + '" y="' + (0.5 + y * 8.875).toFixed(2) + '" width="9" height="8.875" fill="#9a764d"/>';
+      }
+      h += '<g><circle cx="46.5" cy="14" r="5.9" fill="#f2e5c9" stroke="#171310" stroke-width="1.2"/>'
+         + '<circle cx="46.5" cy="11.4" r="2.2" fill="#171310"/>'
+         + '<path d="M43 16.6h7v-1.5h-7z" fill="#171310"/></g>';
+      h += '<g><circle cx="73.5" cy="58" r="5.9" fill="#1c1712" stroke="#e8d7b6" stroke-width="1.1"/>'
+         + '<circle cx="73.5" cy="55.4" r="2.2" fill="#f2e5c9"/>'
+         + '<path d="M70 60.6h7v-1.5h-7z" fill="#f2e5c9"/></g>';
+      return h + '</svg>';
+    }
+
+    function wire(s){ return s.from + '-' + s.last; }
+
+    function status(s){
+      if(s.over){
+        if(!s.winner) return '将死无解 · 和棋';
+        var w = '<b>' + this.names[s.winner - 1] + '</b>';
+        if(s.mate) return w + ' 将死';
+        if(s.stale) return w + ' 逼和';
+        return w + ' 获胜';
+      }
+      var c = s.check === s.turn ? '<span class="tag warn">将军</span>' : '';
+      var p = s.promo ? '<span class="tag">升变 · 后</span>' : '';
+      return '<b>' + this.names[s.turn - 1] + '</b> 走子' + c + p;
+    }
+
+    function meta(s){
+      var a = 0, c = 0;
+      for(var i = 0; i < 64; i++){ if(s.b[i]){ if(s.b[i].s === 1) a++; else c++; } }
+      return '第 ' + s.moves + ' 手 · 白 ' + a + ' 子 · 黑 ' + c + ' 子';
+    }
+
+    function result(s){
+      if(s.mate) return '将死，王无处可逃';
+      if(s.stale) return '王没被将军却无子可动，逼和';
+      return '双方罢手，和棋';
+    }
+
+    return {
+      key:'chess', title:'国际象棋', short:'国象',
+      desc:'8×8 棋盘，易位、吃过路兵、兵升变，将死获胜',
+      names:['白方','黑方'], tokens:['tk-w','tk-b'],
+      mini: miniIcon(),
+      init:init, tap:tap, render:render, wire:wire,
+      status:status, meta:meta, result:result
+    };
+  })();
+  var GAMES = [Gomoku, Blitz, Reversi, Connect, TTT, Dots, Xiangqi, Chess];
   function byKey(k){
     for(var i = 0; i < GAMES.length; i++){ if(GAMES[i].key === k) return GAMES[i]; }
     return null;
@@ -1271,7 +1995,7 @@
   function buildLobby(){
     var canBT = !!window.BTNative;
     var h = '<div class="hero"><h1>双人对战棋局</h1>'
-          + '<p>同一台设备轮流出手，或两台手机蓝牙直连对弈。<br/>六种玩法，点开就能玩。</p></div>';
+          + '<p>同一台设备轮流出手，或两台手机蓝牙直连对弈。<br/>' + GAMES.length + ' 种玩法，点开就能玩。</p></div>';
     h += '<button type="button" class="onlineCard' + (canBT ? '' : ' dim') + '" data-online="1">'
        + '<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M12 3l5 4.5L7 16.5"/><path d="M12 21l5-4.5L7 7.5"/></svg></span>'
        + '<span class="tx"><h3>蓝牙联机对战</h3><p>'
@@ -1310,7 +2034,7 @@
       + '<span class="w"><b>' + all[0] + '</b> 胜</span>'
       + '<span class="x"><b>' + all[1] + '</b> 负</span>'
       + '<span class="d"><b>' + all[2] + '</b> 和</span></div>'
-      + '<p class="st-note">这一格是全部棋局加起来的合计；下面按棋局、按对手分开记，互不相加。你永远是这台手机的这一侧，与执黑执白无关。</p></div>';
+      + '<p class="st-note">这一格是全部棋局加起来的合计；下面按棋局、按对手分开记，互不相加。你永远是这台手机的这一侧，与你执哪一方无关。</p></div>';
 
     // 按棋局
     h += '<div class="st-sec"><h3>按棋局</h3>';
@@ -1412,7 +2136,7 @@
     elLobby.classList.remove('hidden');
     elBack.classList.add('hidden');
     elTitle.textContent = '棋局合集';
-    elSub.textContent = '双人同屏 · 轮流出手 · v1.13';
+    elSub.textContent = '双人同屏 · 轮流出手 · v1.14';
     hideOverlay();
     buildLobby();
     window.scrollTo(0, 0);
@@ -1715,7 +2439,7 @@
   function applyFirst(f){
     var iFirst = iFirstWith(f);
     online.f = (f === 'guest') ? 'guest' : 'host';
-    online.role = iFirst ? 1 : 2;      // 座位1 = 先手 = 执黑
+    online.role = iFirst ? 1 : 2;      // 座位1 = 先手
     return iFirst;
   }
   function showFirstPick(ovId, title, sub, onMe, onPeer, cancelLabel, onCancel){
@@ -1787,7 +2511,7 @@
     showFirstPick('restartOv',
       over ? '再来一局，谁先手？' : '重开这一局？',
       over
-        ? '新的一局从零开始，先手执黑、先行。由你来定，对方那边会同步。'
+        ? '新的一局从零开始，' + S.game.names[0] + '先行。由你来定，对方那边会同步。'
         : '这一局两边都不记输赢，但要让对方点头才重开。本局谁先手？',
       function(){ if(over) restart(true, fFor(true)); else askRestart(fFor(true)); },
       function(){ if(over) restart(true, fFor(false)); else askRestart(fFor(false)); },
@@ -1857,13 +2581,23 @@
       return;
     }
     var snap = clone(s);
+    var before = s.moves;
     var ok = g.tap(s, raw);
     if(!ok){ sBad(); shakeBoard(); return; }
+    // 只是选中/取消选中，没真走子：不入历史、不广播、不算一手
+    if(s.moves === before){
+      render();
+      return;
+    }
     S.hist.push(snap);
     S.undoUsed = false;
     sMove();
     render();
-    if(online.active) btSend({ t:'mv', g:g.key, d:String(raw), n:++online.seq });
+    if(online.active){
+      // 两步点选的棋（象棋/国象）必须广播完整走法，对端才知道从哪走到哪
+      var payload = g.wire ? String(g.wire(s)) : String(raw);
+      btSend({ t:'mv', g:g.key, d:payload, n:++online.seq });
+    }
     if(s.over) setTimeout(finishGame, 380); else clkStart();
   }
 
@@ -1902,7 +2636,7 @@
     hideOverlay();
     render();
     clkStart();
-    if(online.active) toast(online.role === 1 ? '本局你先手 · 执黑' : '本局对方先手 · 你执白');
+    if(online.active) toast(online.role === 1 ? '本局你先手 · ' + S.game.names[0] : '本局对方先手 · 你 ' + S.game.names[1]);
     if(sync && online.active) btSend({ t:'restart', f: online.f });
   }
 
@@ -2244,7 +2978,7 @@
           + '<button class="btn" data-ov="refresh" type="button">重新检测</button></div></div>';
       }else{
         h += '<div class="ov-card"><h3>选择身份</h3>'
-          + '<p class="ov-note">先手方建房，另一台点「加入」并从已配对设备里选中它。先手执黑（琥珀），后手执白（青蓝）。</p>'
+          + '<p class="ov-note">先手方建房，另一台点「加入」并从已配对设备里选中它。先手先行，后手应招。</p>'
           + '<div class="ov-actions">'
           + '<button class="btn primary" data-ov="host" type="button">创建房间（先手）</button>'
           + '<button class="btn" data-ov="join" type="button">加入房间（后手）</button></div></div>';
@@ -2410,7 +3144,7 @@
   function hostPick(key){
     if(BT.role !== 1 || BT.state !== 'connected') return;
     showFirstPick('startOv', '这一局谁先手？',
-      '先手执黑、先行。由你来定，对方那边会同步；以后每开一局都会重新选。',
+      byKey(key).names[0] + '先行。由你来定，对方那边会同步；以后每开一局都会重新选。',
       function(){ beginHostGame(key, fFor(true)); },
       function(){ beginHostGame(key, fFor(false)); },
       '先不开');
@@ -2424,7 +3158,7 @@
   function startOnlineGame(key, f){
     startGame(key);
     online.active = true;
-    var iFirst = applyFirst(f);                      // f 用房主视角，座位1 = 先手 = 黑
+    var iFirst = applyFirst(f);                      // f 用房主视角，座位1 = 先手
     online.first = iFirst ? 'me' : 'peer';
     online.peer = BT.peer || online.peer || '';   // 记住对手蓝牙名，结算时用它记账
     online.game = key;
@@ -2434,7 +3168,7 @@
     S.overShown = false;
     S.state.turn = 1;
     render();
-    toast(iFirst ? '本局你先手 · 执黑' : '本局对方先手 · 你执白');
+    toast(iFirst ? '本局你先手 · ' + byKey(key).names[0] : '本局对方先手 · 你 ' + byKey(key).names[1]);
   }
 
   function showDisconnect(){

@@ -1,8 +1,8 @@
 # 双人对战棋局 · Board Games
 
-一台手机两个人轮流下，或者两台手机蓝牙直连对战。六款棋类，联机时还能边下边聊。
+一台手机两个人轮流下，或者两台手机蓝牙直连对战。八款棋类，联机时还能边下边聊。
 
-**下载：[board-games-v1.13.apk](./docs/board-games-v1.13.apk)**（136 KB · Android 5.0+ · 已签名）
+**下载：[board-games-v1.14.apk](./docs/board-games-v1.14.apk)**（141 KB · Android 5.0+ · 已签名）
 
 下载页与截图见 `docs/index.html`（部署到 GitHub Pages 后即可在线访问）。
 
@@ -14,6 +14,8 @@
 | 四子棋 | 竖落子、横竖斜连四即胜 |
 | 井字棋 | 3×3 三连即胜 |
 | 点格棋 | 轮流画线，封住方格得分并继续落手 |
+| 中国象棋 | 9×10，红先黑后，将死或困毙对方即胜 |
+| 国际象棋 | 8×8，白先黑后，易位/吃过路兵/升变，将死即胜 |
 
 ## 特点
 
@@ -31,7 +33,7 @@
 ```
 docs/                     GitHub Pages 下载页
   index.html
-  board-games-v1.13.apk
+  board-games-v1.14.apk
   shots/*.webp
 android/                  可重建的 Android 工程（无需 Gradle）
   AndroidManifest.xml
